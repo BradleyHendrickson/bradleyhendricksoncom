@@ -1,49 +1,67 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faExternalLinkAlt, faCube } from "@fortawesome/free-solid-svg-icons";
-import { faItchIo } from "@fortawesome/free-brands-svg-icons";
+const links = [
+	{
+		index: "01",
+		title: "3D Printing",
+		description:
+			"Functional 3D models and printable designs, published on Printables.",
+		url: "https://www.printables.com/@BradH97_1804143",
+		domain: "printables.com",
+	},
+	{
+		index: "02",
+		title: "Game Development",
+		description:
+			"Games and prototypes shipped through game jams, published as breadclip on itch.io.",
+		url: "https://breadclip.itch.io/",
+		domain: "breadclip.itch.io",
+	},
+];
 
 export default function More() {
-	const links = [
-		{
-			title: "Design for 3D Printing",
-			description: "Check out my 3D printable designs on Printables.com",
-			url: "https://www.printables.com/@BradH97_1804143",
-			label: "Printables.com",
-			icon: faCube
-		},
-		{
-			title: "Game Development",
-			description: "Game Jam projects can be found on my itch.io page",
-			url: "https://breadclip.itch.io/",
-			label: "breadclip.itch.io",
-			icon: faItchIo
-		}
-	];
-
 	return (
-		<div className="max-w-4xl mx-auto px-4 py-12 bg-white">
-			<h1 className="text-3xl font-extrabold mb-8 tracking-tight">More Fun Stuff</h1>
-			<ul className="space-y-8">
-				{links.map((link, idx) => (
-					<li key={idx}>
+		<div className="mx-auto max-w-6xl px-6">
+			<section className="pt-16 pb-12 md:pt-24 md:pb-20">
+				<p className="font-mono text-xs uppercase tracking-widest text-accent mb-8">
+					04 — More
+				</p>
+				<h1 className="text-[clamp(2.5rem,13vw,8rem)] font-bold tracking-tighter leading-[0.95]">
+					More
+				</h1>
+				<p className="mt-6 md:mt-8 font-mono text-xs uppercase tracking-widest text-mid">
+					Independent work in 3D design and game development
+				</p>
+			</section>
+
+			<ul>
+				{links.map(({ index, title, description, url, domain }) => (
+					<li key={title} className="border-t border-hairline">
 						<a
-							href={link.url}
+							href={url}
 							target="_blank"
 							rel="noopener noreferrer"
-							className="group block bg-gray-100 hover:bg-gray-200 p-6 rounded transition-colors duration-200"
-							aria-label={`Visit ${link.label}`}
+							aria-label={`Visit ${domain}`}
+							className="group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-8 md:py-14"
 						>
-							<div className="flex items-start justify-between">
-								<div className="flex items-center">
-									<FontAwesomeIcon icon={link.icon} size="3x" className="text-black mr-4" />
-									<div>
-										<h2 className="text-2xl font-bold mb-2">{link.title}</h2>
-										<p className="text-gray-700">{link.description}</p>
-									</div>
-								</div>
-								<div className="text-gray-400 group-hover:text-blue-600 transition-colors duration-200 ml-4">
-									<FontAwesomeIcon icon={faExternalLinkAlt} size="lg" />
-								</div>
+							<div className="md:col-span-1">
+								<span className="font-mono text-xs text-accent">
+									{index}
+								</span>
+							</div>
+							<div className="md:col-span-7">
+								<h2 className="text-3xl md:text-5xl font-bold tracking-tighter group-hover:text-accent transition-colors">
+									{title}{" "}
+									<span aria-hidden="true" className="text-mid group-hover:text-accent transition-colors">
+										&#8599;
+									</span>
+								</h2>
+								<p className="mt-4 text-base md:text-lg text-mid leading-relaxed max-w-xl">
+									{description}
+								</p>
+							</div>
+							<div className="mt-2 md:mt-0 md:col-span-4 md:text-right">
+								<p className="font-mono text-xs uppercase tracking-widest text-mid">
+									{domain}
+								</p>
 							</div>
 						</a>
 					</li>
