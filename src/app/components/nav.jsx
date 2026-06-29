@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -18,45 +18,74 @@ export default function Nav() {
 	const isActive = (href) =>
 		href === "/" ? pathname === "/" : pathname.startsWith(href);
 
+	useEffect(() => {
+		setOpen(false);
+	}, [pathname]);
+
+	useEffect(() => {
+		if (!open) return;
+
+		const previousOverflow = document.body.style.overflow;
+		document.body.style.overflow = "hidden";
+
+		return () => {
+			document.body.style.overflow = previousOverflow;
+		};
+	}, [open]);
+
 	return (
-		<header className="sticky top-0 z-50 bg-paper/80 backdrop-blur-md border-b border-hairline">
-			<div className="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between">
-				<Link
-					href="/"
-					onClick={() => setOpen(false)}
-					className="text-xl font-bold tracking-tighter transition-colors hover:text-accent"
-				>
-					Brad Hendrickson<span className="text-accent">.</span>
-				</Link>
+		<>
+			<header
+				className={`sticky top-0 z-50 border-b border-hairline ${
+					open ? "bg-paper" : "bg-paper/80 backdrop-blur-md"
+				}`}
+			>
+				<div className="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between">
+					<Link
+						href="/"
+						onClick={() => setOpen(false)}
+						className="text-xl font-bold tracking-tighter transition-colors hover:text-accent"
+					>
+						Brad Hendrickson<span className="text-accent">.</span>
+					</Link>
 
-				<nav className="hidden md:flex items-center gap-8" aria-label="Primary">
-					{links.map(({ href, label }) => (
-						<Link
-							key={href}
-							href={href}
-							data-active={isActive(href)}
-							className={`nav-link font-mono text-xs uppercase tracking-widest transition-colors ${
-								isActive(href) ? "text-accent" : "text-ink hover:text-accent"
-							}`}
-						>
-							{label}
-						</Link>
-					))}
-				</nav>
+					<nav
+						className="hidden md:flex items-center gap-8"
+						aria-label="Primary"
+					>
+						{links.map(({ href, label }) => (
+							<Link
+								key={href}
+								href={href}
+								data-active={isActive(href)}
+								className={`nav-link font-mono text-xs uppercase tracking-widest transition-colors ${
+									isActive(href)
+										? "text-accent"
+										: "text-ink hover:text-accent"
+								}`}
+							>
+								{label}
+							</Link>
+						))}
+					</nav>
 
-				<button
-					className="md:hidden font-mono text-xs uppercase tracking-widest"
-					onClick={() => setOpen((o) => !o)}
-					aria-label="Toggle navigation menu"
-					aria-expanded={open}
-				>
-					{open ? "Close" : "Menu"}
-				</button>
-			</div>
+					<button
+						type="button"
+						className="md:hidden font-mono text-xs uppercase tracking-widest py-2 -my-2"
+						onClick={() => setOpen((o) => !o)}
+						aria-label="Toggle navigation menu"
+						aria-expanded={open}
+						aria-controls="mobile-nav"
+					>
+						{open ? "Close" : "Menu"}
+					</button>
+				</div>
+			</header>
 
 			{open && (
 				<nav
-					className="md:hidden fixed inset-x-0 top-16 bottom-0 bg-paper z-40 flex flex-col"
+					id="mobile-nav"
+					className="md:hidden fixed inset-0 z-40 flex flex-col bg-paper pt-16 overscroll-contain overflow-y-auto"
 					aria-label="Mobile"
 				>
 					{links.map(({ href, label }, i) => (
@@ -80,6 +109,6 @@ export default function Nav() {
 					))}
 				</nav>
 			)}
-		</header>
+		</>
 	);
 }
