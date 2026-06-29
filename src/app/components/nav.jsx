@@ -19,12 +19,12 @@ export default function Nav() {
 		href === "/" ? pathname === "/" : pathname.startsWith(href);
 
 	return (
-		<header className="sticky top-0 z-50 bg-paper border-b border-hairline">
+		<header className="sticky top-0 z-50 bg-paper/80 backdrop-blur-md border-b border-hairline">
 			<div className="mx-auto max-w-6xl px-6 h-16 flex items-center justify-between">
 				<Link
 					href="/"
 					onClick={() => setOpen(false)}
-					className="text-xl font-bold tracking-tighter"
+					className="text-xl font-bold tracking-tighter transition-colors hover:text-accent"
 				>
 					Brad Hendrickson<span className="text-accent">.</span>
 				</Link>
@@ -34,7 +34,8 @@ export default function Nav() {
 						<Link
 							key={href}
 							href={href}
-							className={`font-mono text-xs uppercase tracking-widest transition-colors ${
+							data-active={isActive(href)}
+							className={`nav-link font-mono text-xs uppercase tracking-widest transition-colors ${
 								isActive(href) ? "text-accent" : "text-ink hover:text-accent"
 							}`}
 						>

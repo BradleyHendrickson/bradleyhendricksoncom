@@ -15,8 +15,16 @@ const navLinks = [
 
 export default function Footer() {
 	return (
-		<footer className="border-t border-hairline mt-24">
-			<div className="mx-auto max-w-6xl px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
+		<footer className="border-t border-hairline mt-24 relative overflow-hidden">
+			<div
+				className="absolute inset-0 pointer-events-none opacity-[0.03] flex items-center justify-center"
+				aria-hidden="true"
+			>
+				<span className="text-[clamp(6rem,20vw,14rem)] font-bold tracking-tighter select-none">
+					BH
+				</span>
+			</div>
+			<div className="relative mx-auto max-w-6xl px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
 				<div>
 					<p className="font-mono text-xs uppercase tracking-widest text-mid mb-4">
 						Contact

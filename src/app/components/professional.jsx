@@ -17,19 +17,19 @@ export default function Professional() {
 	return (
 		<div className="mx-auto max-w-6xl px-6">
 			<section className="pt-16 pb-12 md:pt-24 md:pb-20">
-				<p className="font-mono text-xs uppercase tracking-widest text-accent mb-8">
+				<p className="section-label font-mono text-xs uppercase tracking-widest text-accent mb-8 animate-fade-up">
 					03 — Professional
 				</p>
-				<h1 className="text-[clamp(2.5rem,13vw,8rem)] font-bold tracking-tighter leading-[0.95]">
+				<h1 className="text-[clamp(2.5rem,13vw,8rem)] font-bold tracking-tighter leading-[0.95] animate-fade-up delay-1">
 					Experience
 				</h1>
-				<p className="mt-6 md:mt-8 font-mono text-xs uppercase tracking-widest text-mid">
+				<p className="mt-6 md:mt-8 font-mono text-xs uppercase tracking-widest text-mid animate-fade-up delay-2">
 					Construction software, integrations, automation
 				</p>
 			</section>
 
 			{/* Silvertrek Systems */}
-			<section className="border-t border-hairline py-10 md:py-16 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
+			<section className="border-t border-hairline py-10 md:py-16 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 transition-colors hover:bg-accent-soft/30 -mx-2 px-2">
 				<div className="md:col-span-4">
 					<p className="font-mono text-xs uppercase tracking-widest text-accent">
 						May 2019 — Present
@@ -102,7 +102,7 @@ export default function Professional() {
 			</section>
 
 			{/* HP Inc. capstone */}
-			<section className="border-t border-hairline py-10 md:py-16 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8">
+			<section className="border-t border-hairline py-10 md:py-16 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 transition-colors hover:bg-accent-soft/30 -mx-2 px-2">
 				<div className="md:col-span-4">
 					<p className="font-mono text-xs uppercase tracking-widest text-accent">
 						2019 — 2020

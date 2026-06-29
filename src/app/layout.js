@@ -1,5 +1,6 @@
 import { Inter, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Background from "./components/background";
 import Nav from "./components/nav";
 import Footer from "./components/footer";
 
@@ -28,6 +29,7 @@ export default function RootLayout({ children }) {
 			<body
 				className={`${inter.variable} ${geistMono.variable} antialiased bg-paper text-ink font-sans min-h-screen flex flex-col`}
 			>
+				<Background />
 				<Nav />
 				<main className="flex-1">{children}</main>
 				<Footer />
