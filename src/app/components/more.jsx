@@ -21,13 +21,13 @@ export default function More() {
 	return (
 		<div className="mx-auto max-w-6xl px-6">
 			<section className="pt-16 pb-12 md:pt-24 md:pb-20">
-				<p className="font-mono text-xs uppercase tracking-widest text-accent mb-8">
+				<p className="section-label font-mono text-xs uppercase tracking-widest text-accent mb-8 animate-fade-up">
 					04 — More
 				</p>
-				<h1 className="text-[clamp(2.5rem,13vw,8rem)] font-bold tracking-tighter leading-[0.95]">
+				<h1 className="text-[clamp(2.5rem,13vw,8rem)] font-bold tracking-tighter leading-[0.95] animate-fade-up delay-1">
 					More
 				</h1>
-				<p className="mt-6 md:mt-8 font-mono text-xs uppercase tracking-widest text-mid">
+				<p className="mt-6 md:mt-8 font-mono text-xs uppercase tracking-widest text-mid animate-fade-up delay-2">
 					Independent work in 3D design and game development
 				</p>
 			</section>
@@ -40,7 +40,7 @@ export default function More() {
 							target="_blank"
 							rel="noopener noreferrer"
 							aria-label={`Visit ${domain}`}
-							className="group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-8 md:py-14"
+							className="hover-row group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 py-8 md:py-14 px-2 -mx-2"
 						>
 							<div className="md:col-span-1">
 								<span className="font-mono text-xs text-accent">
